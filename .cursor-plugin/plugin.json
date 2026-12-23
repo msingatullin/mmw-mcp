@@ -1,0 +1,32 @@
+{
+  "name": "mmw",
+  "version": "0.1.0",
+  "description": "Shared project memory for AI agents. Save decisions, recover authorized context, and inspect source provenance.",
+  "author": {
+    "name": "MMW"
+  },
+  "homepage": "https://mmwhub.tech/",
+  "repository": "https://github.com/msingatullin/mmw-mcp",
+  "license": "MIT",
+  "keywords": [
+    "memory",
+    "mcp",
+    "ai-agents",
+    "context"
+  ],
+  "logo": "icon.png",
+  "mcpServers": "mcp.json",
+  "variables": {
+    "type": "object",
+    "properties": {
+      "MMW_API_KEY": {
+        "type": "string",
+        "title": "MMW project API key",
+        "description": "Create a project-scoped key at https://app.mmwhub.tech/. Enter it in plugin configuration, never in chat."
+      }
+    },
+    "required": [
+      "MMW_API_KEY"
+    ]
+  }
+}
