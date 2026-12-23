@@ -113,27 +113,24 @@ The Free trial has finite limits. Paid plans also have limits; Enterprise is not
 
 ## Connect Kit (`connect.sh`, `connect.ps1`)
 
-The scripts write a **direct remote connection** (`url` + `Authorization` header) into your client configuration and can verify it with `--verify`. They do not install `mmw-agent` and do not enable session sync. Default endpoint: `https://mcp.mmwhub.tech/mcp`.
+The safe legacy kit requires Python 3.11+. It does not install `mmw-agent` or enable session sync. Prefer the current [client guides](https://docs.mmwhub.tech/clients/overview/) ([Russian](https://docs.mmwhub.ru/clients/overview/)) and the supported mmw-agent installation above.
+
+- Choose an explicit client; there is no auto-detection or bulk configuration. Automatic configuration in this legacy kit is limited to **Codex on Linux**; Windows/macOS are manual-only until ACL-preserving file changes are verified. All other clients and `all` stop with a nonzero status and a link to the current guide; no files or credentials are touched.
+- For Codex, close the client first. Preview without writes or network requests, then add or update only a clearly marked `[mcp_servers.mmw]` block. Existing TOML is validated and unrelated settings are preserved. An unowned MMW entry, invalid config, symlink, different owner, extended attributes/ACL or edited managed block stops without rewriting the file. The kit locks cooperating instances and rechecks the exact file before atomic replacement; it cannot prevent an unrelated editor from racing the final rename. Close Codex and other config editors before changing it.
+- The token is not stored, printed or placed in command arguments. Supply `MMW_CREDENTIAL` through your protected local environment when starting Codex; the config refers only to the environment variable. Never put tokens in endpoint URLs. The default endpoint is `https://mcp.mmwhub.tech/mcp`; RU users may explicitly choose `https://mcp.mmwhub.ru/mcp`.
+- Uninstall removes only the marked, unchanged MMW block; it never deletes the entire config or old credential caches. Earlier kit versions could overwrite settings or store plaintext credentials. If you have used an earlier version, inspect your backups and rotate any exposed key; the new kit does not read or remove old caches automatically.
+- Optional `--verify` (PowerShell `-Verify`) sends an initialize request to an official HTTPS MMW endpoint using the key from the environment or protected interactive input; it does not prove memory save/search. Dry-run never verifies. Custom endpoints must be verified manually.
 
 ```bash
-# macOS / Linux — preview first
-MMW_CREDENTIAL='mmw_your_key' ./connect.sh --client cursor --dry-run
-MMW_CREDENTIAL='mmw_your_key' ./connect.sh --client cursor --verify
-
-# Windows (PowerShell)
-$env:MMW_CREDENTIAL='mmw_your_key'
-.\connect.ps1 -Client cursor -Verify
+./connect.sh --client codex --dry-run
+./connect.sh --client codex
+./connect.sh --client codex --uninstall
 ```
 
-**Warning — read before running `connect.sh`:**
-
-- Without `--client`, it configures **every client it detects** on the machine.
-- `--client codex` **overwrites `~/.codex/config.toml` entirely** with a single `[mcp_servers.mmw]` block; any other Codex settings in that file are lost. Back the file up first, or add the Codex block from the Quickstart by hand.
-- `--client claude` also **appends an "MMW Omnipresent Memory" instruction block to `~/.claude/CLAUDE.md`** (if that file exists and does not already contain it), and, if `mmw_proxy.py` is found, registers it in Claude Code CLI as a stdio server.
-- The key is stored in `~/.config/mmw/credential` (mode 600) and written in plain text into the client configuration files.
-- `--uninstall` deletes the generated client configuration files (not just the `mmw` entry) and the stored key.
-
-`connect.ps1` writes the client configuration file for the chosen client from scratch and, for Codex, only prints the block to add.
+```powershell
+.\connect.ps1 -Help
+# Windows: follow the manual Codex guide; automatic writes are disabled.
+```
 
 ---
 
