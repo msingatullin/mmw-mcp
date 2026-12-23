@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "mmw": {
+      "url": "https://mcp.mmwhub.tech/mcp",
+      "headers": {
+        "Authorization": "Bearer ${MMW_API_KEY}"
+      }
+    }
+  }
+}
