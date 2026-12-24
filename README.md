@@ -46,6 +46,7 @@ Compare the **record ID and source_id**. Similar wording alone is not a successf
 
 - [Codex memory: carry a project decision from ChatGPT into a new coding session](examples/codex-memory.en.md)
 - [Claude Code memory across sessions: keep a handoff without copying the chat](examples/claude-code-memory.en.md)
+- [Engineering note: when one AI agent deletes a decision, what should the other agent see?](engineering-notes/memory-freshness.en.md)
 
 ### ChatGPT or a web connector: OAuth
 
