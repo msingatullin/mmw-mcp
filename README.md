@@ -42,6 +42,11 @@ Return its original ID and source_id. If unavailable, do not guess.
 
 Compare the **record ID and source_id**. Similar wording alone is not a successful shared-memory test. In linked Telegram, use `/find MMWFIRSTCHECK7429`. Delete only the test record by its returned ID after checking.
 
+### Practical tutorials
+
+- [Codex memory: carry a project decision from ChatGPT into a new coding session](examples/codex-memory.en.md)
+- [Claude Code memory across sessions: keep a handoff without copying the chat](examples/claude-code-memory.en.md)
+
 ### ChatGPT or a web connector: OAuth
 
 Use the [official MMW ChatGPT app](https://chatgpt.com/plugins/plugin_asdk_app_6ac22b6361d481919cbaecd880a4c9ca), if available in your account. Authorize the intended project on MMW's page. No local agent is required. Availability depends on the client's plan and settings.
