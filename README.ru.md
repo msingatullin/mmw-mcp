@@ -41,6 +41,11 @@ workspace=default, scope=shared, source_id=first-memory-check-7429.
 
 Сравните **ID и source_id**: похожего текста недостаточно. В привязанном Telegram используйте `/find MMWFIRSTCHECK7429`. После проверки удалите только тестовую запись по возвращённому ID.
 
+### Практические руководства
+
+- [Память Codex между сессиями: как перенести решение из ChatGPT](examples/codex-memory.ru.md)
+- [Память Claude Code между сессиями: передача контекста без переноса всего чата](examples/claude-code-memory.ru.md)
+
 ### ChatGPT и веб-клиенты: OAuth
 
 Подключите [официальное приложение MMW в ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6ac22b6361d481919cbaecd880a4c9ca), если оно доступно вашему аккаунту. Разрешите нужный проект на странице MMW. Установка агента не нужна. Доступность зависит от настроек и тарифа клиента.
