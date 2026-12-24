@@ -45,6 +45,7 @@ workspace=default, scope=shared, source_id=first-memory-check-7429.
 
 - [Память Codex между сессиями: как перенести решение из ChatGPT](examples/codex-memory.ru.md)
 - [Память Claude Code между сессиями: передача контекста без переноса всего чата](examples/claude-code-memory.ru.md)
+- [Инженерная заметка: что увидит второй ИИ-агент после удаления решения из памяти?](engineering-notes/memory-freshness.ru.md)
 
 ### ChatGPT и веб-клиенты: OAuth
 
